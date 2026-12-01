@@ -56,45 +56,36 @@ pdf-rag-chatbot/
 └── tests/               Automated tests (run with: python -m pytest)
 ```
 
-##3. Testing & Evaluation
+## 3. Testing & Evaluation
 
 Run automated tests:
 
+```bash
 python -m pytest
+```
 
 Run the retrieval evaluation:
 
+```bash
 python evaluate.py
+```
 
 Run the full evaluation with an LLM:
 
+```bash
 python evaluate.py --with-llm
+```
 
 The evaluation framework includes 50 questions covering answerable, related-but-unavailable, and unrelated queries.
 
-Privacy & Limitations
+## 3.1. Privacy & Limitations
 
-PDF processing, embeddings, and vector search run locally.
+- PDF processing, embeddings, and vector search run locally.
+- Relevant document passages are sent to the selected LLM provider for response generation.
+- API keys are stored in `.env` and excluded from Git.
+- Uploaded documents and indexes are stored in memory and cleared when the application session ends.
+- Scanned PDFs require OCR before processing.
 
-Relevant document passages are sent to the selected LLM provider to generate responses.
-
-API keys are stored in .env and excluded from Git.
-
-Uploaded documents and indexes are stored in memory and are cleared when the application session ends.
-
-Scanned PDFs require OCR before processing.
-
-Future Improvements
-
-Persistent vector storage.
-
-Hybrid search and reranking.
-
-Local LLM integration.
-
-Persistent chat history.
-
-Cloud deployment.
 
 ## 4. Test checklist
 
