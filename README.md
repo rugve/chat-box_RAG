@@ -56,73 +56,45 @@ pdf-rag-chatbot/
 └── tests/               Automated tests (run with: python -m pytest)
 ```
 
-## 3. Setup, step by step
+##3. Testing & Evaluation
 
-### 3.1 Install Python and VS Code
-1. **Python 3.10 – 3.12** (the safest range for FAISS and PyTorch): <https://www.python.org/downloads/>. On Windows, **tick "Add python.exe to PATH"** in the installer.
-2. **VS Code**: <https://code.visualstudio.com/>
-3. In VS Code, press `Ctrl+Shift+X` (Mac: `Cmd+Shift+X`), search for **Python** (by Microsoft), click Install.
-4. Check Python in a terminal: `python --version` (Mac/Linux: `python3 --version`).
+Run automated tests:
 
-### 3.2 Open the project
-Unzip the project, then in VS Code: **File → Open Folder…** → choose `pdf-rag-chatbot`. Open the terminal with **Terminal → New Terminal**. All commands below go into this terminal.
+python -m pytest
 
-### 3.3 Create a virtual environment
-A virtual environment is a private box for this project's libraries so they don't clash with anything else on your computer.
+Run the retrieval evaluation:
 
-```bash
-# Windows (PowerShell)
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+python evaluate.py
 
-# macOS / Linux
-python3 -m venv .venv
-source .venv/bin/activate
-```
-You should now see `(.venv)` at the start of the terminal line. (Windows error about scripts being disabled? See Troubleshooting.) If VS Code asks to use the new environment, click **Yes**.
+Run the full evaluation with an LLM:
 
-### 3.4 Install the libraries
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-This takes a few minutes: `sentence-transformers` pulls in PyTorch, which is large.
+python evaluate.py --with-llm
 
-### 3.5 Get a free API key
-**Option A – Google Gemini (default)**
-1. Go to <https://aistudio.google.com/app/api-keys> and sign in with a Google account.
-2. Click **Create API key** and copy it.
-3. The default model is `gemini-3.1-flash-lite`, a lightweight model that has been offered on the free tier. Google renames and retires models regularly, so if you see a "model not found" error, copy a current model name from <https://ai.google.dev/gemini-api/docs/models> into `GEMINI_MODEL` in `.env`.
+The evaluation framework includes 50 questions covering answerable, related-but-unavailable, and unrelated queries.
 
-*Free-tier caveats:* Google no longer publishes one fixed table of limits. Your real numbers are shown at <https://aistudio.google.com/rate-limit>. Unofficial reports in October 2026 range from roughly 500 requests/day on Flash-Lite models down to about 20/day on larger Flash models, so check your own dashboard. On the free tier Google's terms allow it to use your prompts and responses to improve its products. Free-tier availability can also depend on your country.
+Privacy & Limitations
 
-**Option B – Groq (fallback)**
-1. Sign up at <https://console.groq.com/keys> (email only, no credit card), click **Create API Key**, copy it (starts with `gsk_`).
-2. Free-tier limits for `llama-3.3-70b-versatile` have been about 30 requests/minute, 1,000 requests/day and 100,000 tokens/day. At roughly 2–3K tokens per question that is about 30–50 questions a day. Check <https://console.groq.com/settings/limits>.
+PDF processing, embeddings, and vector search run locally.
 
-**Option C – fully local:** if you want no cloud AI at all, install Ollama and add a provider function in `llm_service.py` (see Improvements). The rest of the app wouldn't change.
+Relevant document passages are sent to the selected LLM provider to generate responses.
 
-### 3.6 Create your `.env` file
-1. In VS Code's Explorer, copy `.env.example` and name the copy exactly `.env` (leading dot, no `.txt`).
-2. Open it and paste your key, for example:
-   ```
-   LLM_PROVIDER=gemini
-   GEMINI_API_KEY=AIza...your-real-key...
-   ```
-   For Groq use `LLM_PROVIDER=groq` and `GROQ_API_KEY=gsk_...`.
-3. Save. **Never** paste the key into `.py` files, screenshots, or chats. If it leaks, delete it in the provider's console and make a new one.
+API keys are stored in .env and excluded from Git.
 
-### 3.7 Run the app
-```bash
-streamlit run app.py
-```
-(If `streamlit` isn't found: `python -m streamlit run app.py`.) Your browser opens at <http://localhost:8501>. The first start downloads the ~90 MB embedding model once. Press `Ctrl+C` in the terminal to stop. If Streamlit asks for an email, press Enter.
+Uploaded documents and indexes are stored in memory and are cleared when the application session ends.
 
-### 3.8 Try it with sample PDFs
-```bash
-python make_sample_pdf.py
-```
-This creates three PDFs in `sample_pdfs/` (`company_handbook.pdf`, `aurora_kettle_manual.pdf`, `harbor_city_guide.pdf`) with **made-up** facts, so you can tell that answers come from the PDF and not from the AI's general knowledge. Drag them into the sidebar.
+Scanned PDFs require OCR before processing.
+
+Future Improvements
+
+Persistent vector storage.
+
+Hybrid search and reranking.
+
+Local LLM integration.
+
+Persistent chat history.
+
+Cloud deployment.
 
 ## 4. Test checklist
 
@@ -173,44 +145,4 @@ Notes on the scoring:
 
 The unit tests use a keyword stand-in for the embedding model and a fake AI, so they verify the plumbing (page metadata, citation checking, error handling, multi-document search, UI flows, and that the 50 questions' expected facts are really on the expected pages), but not the semantic quality of the real embedding model or the AI. `evaluate.py` is how you measure those. To evaluate your own PDFs, add questions to `CASES` in `evaluate.py` using `answerable(question, file, page, keyword)`.
 
-## 7. Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `python` not recognised (Windows) | Reinstall Python and tick "Add to PATH", or use `py -m venv .venv` |
-| `Activate.ps1 cannot be loaded` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again |
-| `pip install` fails on `faiss-cpu` / `torch` | Check `python --version`; use 3.10–3.12 and recreate `.venv`. Run `python -m pip install --upgrade pip` first |
-| Install is huge/slow on Linux | `pip install torch --index-url https://download.pytorch.org/whl/cpu` before installing the requirements |
-| `ModuleNotFoundError` | The venv isn't active (no `(.venv)` in the prompt) or the install didn't finish: activate and rerun `pip install -r requirements.txt` |
-| Embedding model won't download | Needs access to huggingface.co (school/work networks may block it). Try another network, or set `EMBEDDING_BACKEND=hashing` in `.env` for a **much weaker** keyword-only fallback |
-| `OMP: Error #15 … libiomp5md.dll` (Windows) | Known library clash. Run `set KMP_DUPLICATE_LIB_OK=TRUE` in the terminal, then start the app |
-| "No API key found" | `.env` must sit next to `app.py`, be named exactly `.env`, and contain the key with no quotes or spaces. Restart the app after editing |
-| "Gemini rejected your API key" | Re-copy it from AI Studio; make sure `LLM_PROVIDER` matches the key you pasted |
-| "rate limit or free daily quota" | Wait a minute; if it persists the daily allowance is used up (resets daily). Switch `LLM_PROVIDER=groq` or another model |
-| "model wasn't found" | Models get renamed/retired. Set `GEMINI_MODEL` / `GROQ_MODEL` to a current name from the provider's model list |
-| "Couldn't reach …" | Check internet/VPN/firewall |
-| "almost no readable text" | Scanned PDF, see section 5 |
-| Garbled text, odd spacing, tables mangled | Some PDFs (multi-column, tables, odd fonts) extract imperfectly. Open "Sources" under an answer to see exactly what was read |
-| Answers say "not found" but the answer is in the PDF | Rephrase using the document's own words; lower `MIN_RELEVANCE` (e.g. `0.05`) in `.env`; or raise `TOP_K` in `config.py` |
-| "Summarize everything" gives partial summaries | Only the top 5 passages are retrieved per question. Ask about specific sections, or raise `TOP_K` (uses more of your quota) |
-| `faiss` import error | `pip uninstall faiss-cpu -y` then `pip install faiss-cpu`; confirm 64-bit Python |
-| Port already in use | `streamlit run app.py --server.port 8502` |
-
-## 8. Privacy and security
-- API keys live only in `.env` (ignored by Git) and are never printed, logged, or shown in the UI. The sidebar shows only the provider and model name.
-- PDF reading, embeddings and FAISS search run **on your computer**. For each question, the few most relevant passages (plus a short chat history) are sent to the AI provider. **Don't upload confidential documents** unless you're comfortable with that, or use a local model.
-- Uploaded PDFs are kept in memory only: nothing is written to disk and nothing persists after you close the app. `.gitignore` additionally excludes `*.pdf`, `uploads/`, and index files.
-
-## 9. Known limitations
-- The index lives in memory; re-uploading is required after restarting.
-- Similarity search can miss passages when the question uses very different vocabulary from the document, and it handles "summarize everything" poorly.
-- Two uploaded files with the same name get `(2)` appended; re-uploading a file with the same name replaces the old one.
-- The relevance floor (`MIN_RELEVANCE=0.10`) is a sensible starting value, not a tuned one. Adjust it using `evaluate.py`.
-
-## 10. Ideas for next steps
-1. **Persistent index:** save with `faiss.write_index()` plus chunk metadata as JSON, keyed by a hash of the file.
-2. **Streaming answers:** use the providers' streaming mode with `st.write_stream()`.
-3. **Better retrieval:** have the AI rewrite follow-up questions into stand-alone ones; add a reranker; hybrid keyword + vector search.
-4. **Local LLM:** add an `ollama` provider in `llm_service.py` for fully offline use.
-5. **Saved chat history** across sessions; **document-level filters** ("only search handbook.pdf").
-6. **Deployment:** Streamlit Community Cloud (put keys in its Secrets settings, not in the repo).
+#
