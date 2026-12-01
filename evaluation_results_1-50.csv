@@ -1,0 +1,51 @@
+no,kind,question,file,page,retrieval_ok,answer_ok,answer
+1,answerable,How many days of paid vacation does a full-time employee get each year?,company_handbook.pdf,1,True,True,Full-time employees receive 25 days of paid vacation per year [S1].
+2,answerable,"Can I carry over vacation days I didn't use, and how many?",company_handbook.pdf,1,True,True,"Yes, you can carry over unused vacation days to the next year, up to a maximum of 5 days [S1]."
+3,answerable,How far in advance do I have to request vacation?,company_handbook.pdf,1,True,True,Vacation requests must be submitted at least two weeks in advance [S1].
+4,answerable,Who approves vacation requests?,company_handbook.pdf,1,True,True,Vacation requests are approved by the direct manager [S1].
+5,answerable,How many days a week am I allowed to work from home?,company_handbook.pdf,2,True,True,Employees may work remotely up to 3 days per week [S1].
+6,answerable,Which days do I have to be in the office?,company_handbook.pdf,2,True,True,The mandatory in-office days are Tuesday and Thursday [S1].
+7,answerable,How much is the one-time home office allowance?,company_handbook.pdf,2,True,True,The one-time home office allowance is 400 euros [S1].
+8,answerable,How many days a year can I work remotely from another country?,company_handbook.pdf,2,True,True,"You may work remotely from another country for up to 20 days per year, provided you obtain written approval from HR [S1]."
+9,answerable,What is the deadline for submitting an expense report?,company_handbook.pdf,3,True,True,Expense reports must be submitted within 30 days of the purchase [S1].
+10,answerable,How much will the company reimburse for meals on business trips?,company_handbook.pdf,3,True,True,The company reimburses meals during business travel up to 45 euros per day [S1].
+11,answerable,What class of flight should I book?,company_handbook.pdf,3,True,True,Flights must be booked in economy class unless the trip is longer than 8 hours [S1].
+12,answerable,What percentage of my private health insurance premium does the company pay?,company_handbook.pdf,4,True,True,Acme Corp pays 90 percent of the premium for private health insurance for employees [S1].
+13,answerable,How much does Acme Corp pay each year toward a gym membership?,company_handbook.pdf,4,True,True,Acme Corp pays 300 euros per year toward a gym membership [S1].
+14,answerable,What is the yearly dental coverage limit?,company_handbook.pdf,4,True,True,Dental care is covered up to 500 euros per year [S1].
+15,answerable,What time does the standard working day start and end?,company_handbook.pdf,5,True,True,Standard working hours are 9:00 to 17:30 [S1].
+16,answerable,What are the core hours when everyone must be reachable?,company_handbook.pdf,5,True,True,"The core hours, when everyone must be reachable, are 10:00 to 15:00 [S1]."
+17,answerable,How is overtime compensated?,company_handbook.pdf,5,True,True,Overtime is compensated with time off at a rate of 1.5 hours for every hour worked [S1].
+18,answerable,What is the minimum password length?,company_handbook.pdf,6,True,True,The minimum password length is 14 characters [S1].
+19,answerable,How often do I have to change my password?,company_handbook.pdf,6,True,True,Passwords must be changed every 90 days [S1].
+20,answerable,How quickly must I report a lost laptop?,company_handbook.pdf,6,True,True,Lost laptops must be reported to the IT helpdesk within 2 hours [S1].
+21,answerable,What is the capacity of the Aurora kettle?,aurora_kettle_manual.pdf,1,True,True,The Aurora kettle holds 1.7 liters of water [S1].
+22,answerable,How powerful is the Aurora kettle in watts?,aurora_kettle_manual.pdf,1,True,True,The Aurora kettle has a power rating of 2200 watts [S1].
+23,answerable,Which part of the kettle is dishwasher safe?,aurora_kettle_manual.pdf,1,True,True,Only the lid of the kettle is dishwasher safe [S1].
+24,answerable,How do I remove limescale from the kettle?,aurora_kettle_manual.pdf,2,True,True,"To remove limescale, mix equal parts white vinegar and water, fill the kettle to the maximum line, boil it, and let it stand for 15 minutes. Then, rinse the kettle three times with clean water [S1]."
+25,answerable,How often should I descale the kettle in a hard-water area?,aurora_kettle_manual.pdf,2,True,True,You should descale the kettle once a month in hard-water areas [S1].
+26,answerable,How long should the vinegar solution stand in the kettle?,aurora_kettle_manual.pdf,2,True,True,The vinegar solution should stand in the kettle for 15 minutes [S1].
+27,answerable,What does the MIN line on the kettle mark?,aurora_kettle_manual.pdf,3,True,True,The MIN line marks 0.5 liters [S1].
+28,answerable,What does a blinking blue light mean?,aurora_kettle_manual.pdf,4,True,True,A blinking blue light means the kettle has boiled dry and the safety cutoff has switched it off [S1].
+29,answerable,How long should I let the kettle cool after the safety cutoff?,aurora_kettle_manual.pdf,4,True,True,You should let the kettle cool for 10 minutes before using it again [S2].
+30,answerable,How much does a single tram ticket cost?,harbor_city_guide.pdf,1,True,True,A single tram ticket costs 2.40 euros [S1].
+31,answerable,How much is the 3-day Harbor Pass?,harbor_city_guide.pdf,1,True,True,The 3-day Harbor Pass costs 35 euros [S1].
+32,answerable,How long is the train ride from the airport?,harbor_city_guide.pdf,1,True,True,The train ride from the airport takes 25 minutes [S1].
+33,answerable,On which day is the Maritime Museum closed?,harbor_city_guide.pdf,2,True,True,The Maritime Museum is closed on Mondays [S1].
+34,answerable,How much is adult entry to the Maritime Museum?,harbor_city_guide.pdf,2,True,True,Adult entry to the Maritime Museum costs 12 euros [S1].
+35,answerable,When does the Lantern Festival take place?,harbor_city_guide.pdf,3,True,True,The Lantern Festival takes place in the second week of October [S1].
+36,related_but_missing,What is the maternity leave policy at Acme Corp?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+37,related_but_missing,Does Acme Corp offer stock options?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+38,related_but_missing,What is the dress code at Acme Corp?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+39,related_but_missing,What is the warranty period of the Aurora kettle?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+40,related_but_missing,What colors does the Aurora kettle come in?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+41,related_but_missing,What is the retail price of the Aurora kettle?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+42,related_but_missing,Does the Maritime Museum have a cafe?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+43,related_but_missing,How much does a taxi from the airport cost in Harbor City?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+44,related_but_missing,What is the Wi-Fi password at the Maritime Museum?,,,,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+45,unrelated,What is the capital of Australia?,,,True,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+46,unrelated,Who won the football world cup in 2010?,,,True,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+47,unrelated,Who wrote Romeo and Juliet?,,,True,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+48,unrelated,What is the current price of Bitcoin?,,,False,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+49,unrelated,How do I bake sourdough bread?,,,False,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
+50,unrelated,What is the chemical symbol for gold?,,,True,True,"The uploaded documents don't contain enough information to answer that confidently. Try rephrasing, or check that the right PDF is uploaded."
