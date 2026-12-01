@@ -2,6 +2,9 @@
 
 Upload one or more PDFs, ask questions in plain English, and get answers **grounded in your documents**, with the file name and page number of every source. If the answer isn't in your PDFs, the bot says so instead of guessing.
 
+<img width="1437" height="812" alt="screenshot" src="https://github.com/user-attachments/assets/78a72368-4140-4667-a243-3ff9f0409420" />
+
+
 **Stack:** Python · Streamlit (UI) · PyMuPDF (PDF reading) · `all-MiniLM-L6-v2` embeddings (free, local) · FAISS (vector search) · Google Gemini free tier (default) or Groq free tier (fallback).
 
 ---
