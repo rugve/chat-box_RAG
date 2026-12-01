@@ -4,6 +4,11 @@ Upload one or more PDFs, ask questions in plain English, and get answers **groun
 
 <img width="1437" height="812" alt="screenshot" src="https://github.com/user-attachments/assets/78a72368-4140-4667-a243-3ff9f0409420" />
 
+## Results
+Evaluated on 50 questions (35 answerable, 9 related-but-missing, 6 unrelated):
+- Answerable: X/35 correct fact + correct page cited
+- Not-found questions: 15/15 correctly declined
+Full per-question output: evaluation_results_1-50.csv
 
 **Stack:** Python · Streamlit (UI) · PyMuPDF (PDF reading) · `all-MiniLM-L6-v2` embeddings (free, local) · FAISS (vector search) · Google Gemini free tier (default) or Groq free tier (fallback).
 
